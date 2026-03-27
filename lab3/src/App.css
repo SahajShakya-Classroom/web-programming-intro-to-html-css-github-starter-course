@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+}
+
+.page {
+  display: flex;
+  height: 100vh;
+}
+
+/* Left colored panel */
+.left-panel {
+  width: 45%;
+  background: linear-gradient(160deg, #0d9488, #0f766e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.brand h1 {
+  color: #ffffff;
+  font-size: 2.4rem;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.brand p {
+  color: #ccfbf1;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Right form panel */
+.right-panel {
+  width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+  padding: 40px;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-container h2 {
+  font-size: 1.8rem;
+  color: #134e4a;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+/* InputField component styles */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  padding: 10px 14px;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #ffffff;
+}
+
+.input-group input:focus {
+  border-color: #0d9488;
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background: #0d9488;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover {
+  background: #0f766e;
+}
+
+/* Toggle text */
+.toggle-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.toggle-text span {
+  color: #0d9488;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-text span:hover {
+  text-decoration: underline;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  .page {
+    flex-direction: column;
+  }
+
+  .left-panel {
+    width: 100%;
+    padding: 30px 20px;
+    min-height: 180px;
+  }
+
+  .right-panel {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

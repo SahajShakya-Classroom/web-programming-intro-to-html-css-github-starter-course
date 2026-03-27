@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 2 – JS Playground</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f9;
+      color: #222;
+      padding: 32px 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #1a1a2e;
+    }
+
+    header p {
+      margin-top: 6px;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a1a2e;
+      border-left: 4px solid #4f8ef7;
+      padding-left: 10px;
+    }
+
+    .card pre {
+      background: #f0f2f5;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    button {
+      align-self: flex-start;
+      background: #4f8ef7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: #2d6fdf; }
+
+    .output {
+      background: #eefbf3;
+      border: 1px solid #b2dfc4;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      min-height: 36px;
+      color: #1a5c36;
+      white-space: pre-wrap;
+      display: none;
+    }
+
+    .output.visible { display: block; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Lab 2 – JavaScript Playground</h1>
+  <p>Click <strong>Run</strong> on each card to see the concept in action.</p>
+</header>
+
+<div class="grid">
+
+  <!-- var / let / const -->
+  <div class="card">
+    <h2>var, let, const</h2>
+    <pre>var x = 10;
+let y = 20;
+const z = 30;
+
+x = 99;   // OK
+y = 88;   // OK
+// z = 77; → TypeError
+
+if (true) {
+  var blockVar = "I leak out";
+  let blockLet = "I stay inside";
+}
+// blockVar is accessible here
+// blockLet is NOT</pre>
+    <button onclick="runVarLetConst()">Run</button>
+    <div class="output" id="out-varlетconst"></div>
+  </div>
+
+  <!-- Regular Function -->
+  <div class="card">
+    <h2>Regular Function</h2>
+    <pre>function greet(name) {
+  return "Hello, " + name + "!";
+}
+
+function add(a, b) {
+  return a + b;
+}
+
+console.log(greet("Alice"));
+console.log(add(5, 7));</pre>
+    <button onclick="runRegularFn()">Run</button>
+    <div class="output" id="out-regularfn"></div>
+  </div>
+
+  <!-- Arrow Function -->
+  <div class="card">
+    <h2>Arrow Function</h2>
+    <pre>const greet = (name) => "Hello, " + name + "!";
+
+const square = n => n * n;
+
+const multiply = (a, b) => {
+  const result = a * b;
+  return result;
+};
+
+console.log(greet("Bob"));
+console.log(square(6));
+console.log(multiply(3, 4));</pre>
+    <button onclick="runArrowFn()">Run</button>
+    <div class="output" id="out-arrowfn"></div>
+  </div>
+
+  <!-- Object -->
+  <div class="card">
+    <h2>Object</h2>
+    <pre>const student = {
+  name: "Alice",
+  age: 20,
+  major: "Computer Science",
+  greet() {
+    return "Hi, I'm " + this.name;
+  }
+};
+
+console.log(student.name);
+console.log(student["major"]);
+console.log(student.greet());</pre>
+    <button onclick="runObject()">Run</button>
+    <div class="output" id="out-object"></div>
+  </div>
+
+  <!-- Array map -->
+  <div class="card">
+    <h2>Array – map()</h2>
+    <pre>const numbers = [1, 2, 3, 4, 5];
+
+const doubled = numbers.map(n => n * 2);
+const squared = numbers.map(n => n ** 2);
+
+console.log("Original:", numbers);
+console.log("Doubled:", doubled);
+console.log("Squared:", squared);</pre>
+    <button onclick="runMap()">Run</button>
+    <div class="output" id="out-map"></div>
+  </div>
+
+  <!-- Array filter -->
+  <div class="card">
+    <h2>Array – filter()</h2>
+    <pre>const scores = [45, 78, 90, 55, 88, 30, 72];
+
+const passing = scores.filter(s => s >= 60);
+const failing = scores.filter(s => s < 60);
+
+console.log("All scores:", scores);
+console.log("Passing (≥60):", passing);
+console.log("Failing (<60):", failing);</pre>
+    <button onclick="runFilter()">Run</button>
+    <div class="output" id="out-filter"></div>
+  </div>
+
+  <!-- Spread Operator -->
+  <div class="card">
+    <h2>Spread Operator</h2>
+    <pre>const a = [1, 2, 3];
+const b = [4, 5, 6];
+const combined = [...a, ...b];
+
+const original = { name: "Alice", age: 20 };
+const updated = { ...original, age: 21, city: "NYC" };
+
+console.log("Combined array:", combined);
+console.log("Original object:", original);
+console.log("Updated object:", updated);</pre>
+    <button onclick="runSpread()">Run</button>
+    <div class="output" id="out-spread"></div>
+  </div>
+
+</div>
+
+<script>
+  function show(id, lines) {
+    const el = document.getElementById(id);
+    el.textContent = lines.join("\n");
+    el.classList.add("visible");
+  }
+
+  function runVarLetConst() {
+    var x = 10;
+    let y = 20;
+    const z = 30;
+    x = 99;
+    y = 88;
+
+    var blockVar;
+    if (true) {
+      blockVar = "I leak out (var)";
+      let blockLet = "I stay inside (let)";
+    }
+
+    show("out-varlетconst", [
+      "x (var, reassigned) = " + x,
+      "y (let, reassigned) = " + y,
+      "z (const) = " + z,
+      "blockVar outside if = " + blockVar,
+      "blockLet outside if = undefined (block-scoped)"
+    ]);
+  }
+
+  function runRegularFn() {
+    function greet(name) { return "Hello, " + name + "!"; }
+    function add(a, b) { return a + b; }
+
+    show("out-regularfn", [
+      greet("Alice"),
+      "add(5, 7) = " + add(5, 7)
+    ]);
+  }
+
+  function runArrowFn() {
+    const greet = (name) => "Hello, " + name + "!";
+    const square = n => n * n;
+    const multiply = (a, b) => { const r = a * b; return r; };
+
+    show("out-arrowfn", [
+      greet("Bob"),
+      "square(6) = " + square(6),
+      "multiply(3, 4) = " + multiply(3, 4)
+    ]);
+  }
+
+  function runObject() {
+    const student = {
+      name: "Alice",
+      age: 20,
+      major: "Computer Science",
+      greet() { return "Hi, I'm " + this.name; }
+    };
+
+    show("out-object", [
+      "student.name = " + student.name,
+      'student["major"] = ' + student["major"],
+      student.greet()
+    ]);
+  }
+
+  function runMap() {
+    const numbers = [1, 2, 3, 4, 5];
+    const doubled = numbers.map(n => n * 2);
+    const squared = numbers.map(n => n ** 2);
+
+    show("out-map", [
+      "Original: [" + numbers + "]",
+      "Doubled:  [" + doubled + "]",
+      "Squared:  [" + squared + "]"
+    ]);
+  }
+
+  function runFilter() {
+    const scores = [45, 78, 90, 55, 88, 30, 72];
+    const passing = scores.filter(s => s >= 60);
+    const failing = scores.filter(s => s < 60);
+
+    show("out-filter", [
+      "All scores: [" + scores + "]",
+      "Passing (≥60): [" + passing + "]",
+      "Failing (<60):  [" + failing + "]"
+    ]);
+  }
+
+  function runSpread() {
+    const a = [1, 2, 3];
+    const b = [4, 5, 6];
+    const combined = [...a, ...b];
+
+    const original = { name: "Alice", age: 20 };
+    const updated = { ...original, age: 21, city: "NYC" };
+
+    show("out-spread", [
+      "Combined array: [" + combined + "]",
+      "Original object: " + JSON.stringify(original),
+      "Updated object:  " + JSON.stringify(updated)
+    ]);
+  }
+</script>
+
+</body>
+</html>
